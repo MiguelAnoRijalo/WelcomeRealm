@@ -26,70 +26,71 @@
         .menu-container {
             display: flex;
             flex-direction: column;
-            gap: 20px; /* Jarak antar tombol */
+            gap: 20px;
             width: 100%;
-            max-width: 400px; /* Lebar maksimal tombol */
+            max-width: 400px;
         }
 
+        /* KONDISI AWAL: Semua Tombol Berwarna Gelap */
         .menu-btn {
             display: block;
             text-align: center;
             padding: 20px;
-            background: #1a1a1a; /* Warna kotak tombol */
+            background: #1a1a1a; /* Warna abu-abu sangat gelap (seperti awal) */
             color: #ffffff;
             text-decoration: none;
             font-size: 1.2rem;
             font-weight: 600;
             border-radius: 12px;
-            border: 2px solid #333;
+            border: 2px solid #333; /* Garis pinggir gelap */
             transition: all 0.3s ease;
         }
 
-         /* 1. Tombol Putih */
-        .menu-btn:nth-child(1) { background: #c0392b; }
+        /* 1. HOVER Tombol Pertama (Berubah Putih, Teks Merah) */
         .menu-btn:nth-child(1):hover {
-            background: #FFFFFF;
+            background: #ffffff;
+            color: #ff0000;
+            border-color: #ffffff;
+            transform: translateY(-5px);
+            box-shadow: 0 0 20px rgba(255, 0, 0, 0.6);
+        }
+
+        /* 2. HOVER Tombol Kedua (Berubah Merah) */
+        .menu-btn:nth-child(2):hover {
+            background: #ff0000;
+            border-color: #ff0000;
             transform: translateY(-5px);
             box-shadow: 0 10px 20px rgba(255, 0, 0, 0.3);
         }
 
-        /* 2. Tombol Merah */
-        .menu-btn:nth-child(2) { background: #2980b9; }
-        .menu-btn:nth-child(2):hover {
-            background: #ff0000;
+        /* 3. HOVER Tombol Ketiga (Berubah Abu-abu) */
+        .menu-btn:nth-child(3):hover {
+            background: #808080;
+            border-color: #808080;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(128, 128, 128, 0.3);
+        }
+
+        /* 4. HOVER Tombol Keempat (Berubah Biru) */
+        .menu-btn:nth-child(4):hover {
+            background: #3498db;
+            border-color: #3498db;
             transform: translateY(-5px);
             box-shadow: 0 10px 20px rgba(52, 152, 219, 0.3);
         }
 
-        /* 3. Tombol Abu-Abu */
-        .menu-btn:nth-child(3) { background: #27ae60; }
-        .menu-btn:nth-child(3):hover {
-            background: #808080;
-            transform: translateY(-5px);
-            box-shadow: 0 10px 20px rgba(46, 204, 113, 0.3);
-        }
-
-        /* 4. Tombol Biru */
-        .menu-btn:nth-child(4) { background: #8e44ad; }
-        .menu-btn:nth-child(4):hover {
-            background: #3498db;
-            transform: translateY(-5px);
-            box-shadow: 0 10px 20px rgba(155, 89, 182, 0.3);
-        }
-
-        /* 5. Tombol Biru Gelap */
-        .menu-btn:nth-child(5) { background: #f39c12; color: #000; }
+        /* 5. HOVER Tombol Kelima (Berubah Biru Gelap) */
         .menu-btn:nth-child(5):hover {
             background: #00008b;
+            border-color: #00008b;
             transform: translateY(-5px);
-            box-shadow: 0 10px 20px rgba(241, 196, 15, 0.3);
+            box-shadow: 0 10px 20px rgba(0, 0, 139, 0.3);
         }
     </style>
 </head>
 <body>
 
     <div class="menu-container">
-        <!-- GANTI '#' DENGAN LINK TUJUAN KAMU -->
         <a href="https://miguelanorijalo.github.io/Rijal-Project/" target="_blank" class="menu-btn">13</a>
         <a href="https://miguelanorijalo.github.io/itznotano/" target="_blank" class="menu-btn">521</a>
         <a href="https://miguelanorijalo.github.io/emptiness/" target="_blank" class="menu-btn">621</a>
