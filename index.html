@@ -45,12 +45,44 @@
             transition: all 0.3s ease;
         }
 
-        /* Efek saat kursor diarahkan (Hover) */
-        .menu-btn:hover {
-            background: #ff0000; /* Warna merah saat disentuh */
-            border-color: #ff0000;
+         /* 1. Tombol Putih */
+        .menu-btn:nth-child(1) { background: #c0392b; }
+        .menu-btn:nth-child(1):hover {
+            background: #FFFFFF;
             transform: translateY(-5px);
             box-shadow: 0 10px 20px rgba(255, 0, 0, 0.3);
+        }
+
+        /* 2. Tombol Merah */
+        .menu-btn:nth-child(2) { background: #2980b9; }
+        .menu-btn:nth-child(2):hover {
+            background: #ff0000;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(52, 152, 219, 0.3);
+        }
+
+        /* 3. Tombol Abu-Abu */
+        .menu-btn:nth-child(3) { background: #27ae60; }
+        .menu-btn:nth-child(3):hover {
+            background: #808080;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(46, 204, 113, 0.3);
+        }
+
+        /* 4. Tombol Biru */
+        .menu-btn:nth-child(4) { background: #8e44ad; }
+        .menu-btn:nth-child(4):hover {
+            background: #3498db;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(155, 89, 182, 0.3);
+        }
+
+        /* 5. Tombol Biru Gelap */
+        .menu-btn:nth-child(5) { background: #f39c12; color: #000; }
+        .menu-btn:nth-child(5):hover {
+            background: #00008b;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(241, 196, 15, 0.3);
         }
     </style>
 </head>
