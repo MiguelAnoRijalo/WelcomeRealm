@@ -14,7 +14,7 @@
         }
 
         body {
-            background-color: #000000; /* Background hitam pekat */
+            background-color: #000000;
             color: #ffffff;
             display: flex;
             justify-content: center;
@@ -31,22 +31,20 @@
             max-width: 400px;
         }
 
-        /* KONDISI AWAL: Semua Tombol Berwarna Gelap */
         .menu-btn {
             display: block;
             text-align: center;
             padding: 20px;
-            background: #1a1a1a; /* Warna abu-abu sangat gelap (seperti awal) */
+            background: #1a1a1a;
             color: #ffffff;
             text-decoration: none;
             font-size: 1.2rem;
             font-weight: 600;
             border-radius: 12px;
-            border: 2px solid #333; /* Garis pinggir gelap */
+            border: 2px solid #333;
             transition: all 0.3s ease;
         }
 
-        /* 1. HOVER Tombol Pertama (Berubah Putih, Teks Merah) */
         .menu-btn:nth-child(1):hover {
             background: #ffffff;
             color: #ff0000;
@@ -55,7 +53,6 @@
             box-shadow: 0 0 20px rgba(255, 0, 0, 0.6);
         }
 
-        /* 2. HOVER Tombol Kedua (Berubah Merah) */
         .menu-btn:nth-child(2):hover {
             background: #ff0000;
             border-color: #ff0000;
@@ -63,7 +60,6 @@
             box-shadow: 0 10px 20px rgba(255, 0, 0, 0.3);
         }
 
-        /* 3. HOVER Tombol Ketiga (Berubah Abu-abu, Teks Hitam) */
         .menu-btn:nth-child(3):hover {
             background: #808080;
             color: #000000;
@@ -72,7 +68,6 @@
             box-shadow: 0 10px 20px rgba(128, 128, 128, 0.3);
         }
 
-        /* 4. HOVER Tombol Keempat (Berubah Biru) */
         .menu-btn:nth-child(4):hover {
             background: #3498db;
             border-color: #3498db;
@@ -80,7 +75,6 @@
             box-shadow: 0 10px 20px rgba(52, 152, 219, 0.3);
         }
 
-        /* 5. HOVER Tombol Kelima (Berubah Biru Gelap) */
         .menu-btn:nth-child(5):hover {
             background: #00008b;
             border-color: #00008b;
@@ -98,29 +92,30 @@
         <a href="#" target="_blank" class="menu-btn">08 (COMING SOON)</a>
         <a href="#" target="_blank" class="menu-btn">12 (COMING SOON)</a>
     </div>
-    
-<!-- Musik latar belakang tersembunyi, loop otomatis -->
-<audio id="bgMusic" loop>
-  <source src="Reminiscence..mp3" type="audio/mpeg">
-</audio>
 
-<script>
-  const music = document.getElementById('bgMusic');
-  music.volume = 0.3; // volume 30%, sesuaikan selera
+    <!-- Musik latar belakang -->
+    <audio id="bgMusic" loop>
+      <source src="Reminiscence.mp3" type="audio/mpeg">
+    </audio>
 
-  // Coba autoplay langsung
-  music.play().catch(function() {
-    // Browser blokir autoplay → mulai pada klik/scroll pertama pengguna
-    const startMusic = function() {
-      music.play();
-      document.removeEventListener('click', startMusic);
-      document.removeEventListener('scroll', startMusic);
-      document.removeEventListener('keydown', startMusic);
-    };
-    document.addEventListener('click', startMusic);
-    document.addEventListener('scroll', startMusic);
-    document.addEventListener('keydown', startMusic);
-  });
-</script>
+    <script>
+      const music = document.getElementById('bgMusic');
+      music.volume = 0.3; // Volume 30%
+
+      // Coba autoplay
+      music.play().catch(function() {
+        // Jika diblokir browser, tunggu pengguna klik/scroll
+        const startMusic = function() {
+          music.play();
+          document.removeEventListener('click', startMusic);
+          document.removeEventListener('scroll', startMusic);
+          document.removeEventListener('keydown', startMusic);
+        };
+        document.addEventListener('click', startMusic);
+        document.addEventListener('scroll', startMusic);
+        document.addEventListener('keydown', startMusic);
+      });
+    </script>
+
 </body>
 </html>
