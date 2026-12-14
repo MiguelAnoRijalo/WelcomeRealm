@@ -5,14 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Welcome to our Realm, Human.</title>
     <style>
-        /* CSS Dasar */
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, sans-serif;
-        }
-
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, sans-serif; }
         body {
             background-color: #000000;
             color: #ffffff;
@@ -22,65 +15,18 @@
             min-height: 100vh;
             padding: 20px;
         }
-
-        .menu-container {
-            display: flex;
-            flex-direction: column;
-            gap: 20px;
-            width: 100%;
-            max-width: 400px;
-        }
-
+        .menu-container { display: flex; flex-direction: column; gap: 20px; width: 100%; max-width: 400px; }
         .menu-btn {
-            display: block;
-            text-align: center;
-            padding: 20px;
-            background: #1a1a1a;
-            color: #ffffff;
-            text-decoration: none;
-            font-size: 1.2rem;
-            font-weight: 600;
-            border-radius: 12px;
-            border: 2px solid #333;
-            transition: all 0.3s ease;
+            display: block; text-align: center; padding: 20px;
+            background: #1a1a1a; color: #ffffff; text-decoration: none;
+            font-size: 1.2rem; font-weight: 600; border-radius: 12px;
+            border: 2px solid #333; transition: all 0.3s ease;
         }
-
-        .menu-btn:nth-child(1):hover {
-            background: #ffffff;
-            color: #ff0000;
-            border-color: #ffffff;
-            transform: translateY(-5px);
-            box-shadow: 0 0 20px rgba(255, 0, 0, 0.6);
-        }
-
-        .menu-btn:nth-child(2):hover {
-            background: #ff0000;
-            border-color: #ff0000;
-            transform: translateY(-5px);
-            box-shadow: 0 10px 20px rgba(255, 0, 0, 0.3);
-        }
-
-        .menu-btn:nth-child(3):hover {
-            background: #808080;
-            color: #000000;
-            border-color: #808080;
-            transform: translateY(-5px);
-            box-shadow: 0 10px 20px rgba(128, 128, 128, 0.3);
-        }
-
-        .menu-btn:nth-child(4):hover {
-            background: #3498db;
-            border-color: #3498db;
-            transform: translateY(-5px);
-            box-shadow: 0 10px 20px rgba(52, 152, 219, 0.3);
-        }
-
-        .menu-btn:nth-child(5):hover {
-            background: #00008b;
-            border-color: #00008b;
-            transform: translateY(-5px);
-            box-shadow: 0 10px 20px rgba(0, 0, 139, 0.3);
-        }
+        .menu-btn:nth-child(1):hover { background: #ffffff; color: #ff0000; border-color: #ffffff; transform: translateY(-5px); box-shadow: 0 0 20px rgba(255, 0, 0, 0.6); }
+        .menu-btn:nth-child(2):hover { background: #ff0000; border-color: #ff0000; transform: translateY(-5px); box-shadow: 0 10px 20px rgba(255, 0, 0, 0.3); }
+        .menu-btn:nth-child(3):hover { background: #808080; color: #000000; border-color: #808080; transform: translateY(-5px); box-shadow: 0 10px 20px rgba(128, 128, 128, 0.3); }
+        .menu-btn:nth-child(4):hover { background: #3498db; border-color: #3498db; transform: translateY(-5px); box-shadow: 0 10px 20px rgba(52, 152, 219, 0.3); }
+        .menu-btn:nth-child(5):hover { background: #00008b; border-color: #00008b; transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0, 0, 139, 0.3); }
     </style>
 </head>
 <body>
@@ -93,28 +39,35 @@
         <a href="#" target="_blank" class="menu-btn">12 (COMING SOON)</a>
     </div>
 
-    <!-- Musik latar belakang -->
+    <!-- LAGU DIMASUKKAN DI SINI -->
+    <!-- Pastikan nama file di src sama persis dengan yang ada di GitHub -->
     <audio id="bgMusic" loop>
-      <source src="Reminiscence.mp3" type="audio/mpeg">
+        <source src="Reminiscence.mp3" type="audio/mpeg">
     </audio>
 
     <script>
-      const music = document.getElementById('bgMusic');
-      music.volume = 0.3; // Volume 30%
+        // Menunggu halaman selesai dimuat
+        window.addEventListener('load', function() {
+            const music = document.getElementById('bgMusic');
+            music.volume = 0.3; // Volume 30%
 
-      // Coba autoplay
-      music.play().catch(function() {
-        // Jika diblokir browser, tunggu pengguna klik/scroll
-        const startMusic = function() {
-          music.play();
-          document.removeEventListener('click', startMusic);
-          document.removeEventListener('scroll', startMusic);
-          document.removeEventListener('keydown', startMusic);
-        };
-        document.addEventListener('click', startMusic);
-        document.addEventListener('scroll', startMusic);
-        document.addEventListener('keydown', startMusic);
-      });
+            // Fungsi untuk memutar musik
+            const playMusic = () => {
+                music.play().then(() => {
+                    console.log("Musik berhasil diputar!");
+                    document.removeEventListener('click', playMusic);
+                }).catch(error => {
+                    console.log("Menunggu pengguna mengklik layar...");
+                });
+            };
+
+            // Coba putar otomatis
+            playMusic();
+
+            // Jika browser memblokir, putar saat pengguna mengklik di mana saja
+            document.addEventListener('click', playMusic);
+            document.addEventListener('scroll', playMusic);
+        });
     </script>
 
 </body>
