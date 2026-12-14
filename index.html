@@ -101,21 +101,27 @@
 
 </body>
     
-    <!-- Pemutar lagu dengan loop otomatis -->
-<audio id="bgMusic" loop autoplay controls>
+<!-- Musik latar belakang tersembunyi, loop otomatis -->
+<audio id="bgMusic" loop>
   <source src="Reminiscence..mp3" type="audio/mpeg">
-  Browser Anda tidak mendukung elemen audio.
 </audio>
 
 <script>
-  // Memastikan lagu tetap loop & mencoba autoplay setelah interaksi pertama
   const music = document.getElementById('bgMusic');
-  music.loop = true; // loop tanpa henti
+  music.volume = 0.3; // volume 30%, sesuaikan selera
 
-  // Banyak browser memblokir autoplay; ini memulai lagu pada klik pertama pengguna
-  document.addEventListener('click', function startOnce() {
-    music.play();
-    document.removeEventListener('click', startOnce);
+  // Coba autoplay langsung
+  music.play().catch(function() {
+    // Browser blokir autoplay → mulai pada klik/scroll pertama pengguna
+    const startMusic = function() {
+      music.play();
+      document.removeEventListener('click', startMusic);
+      document.removeEventListener('scroll', startMusic);
+      document.removeEventListener('keydown', startMusic);
+    };
+    document.addEventListener('click', startMusic);
+    document.addEventListener('scroll', startMusic);
+    document.addEventListener('keydown', startMusic);
   });
 </script>
     
